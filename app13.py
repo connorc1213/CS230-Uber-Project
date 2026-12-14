@@ -1,9 +1,45 @@
 """
-Connor Chiasson
-CS230-2
-App URL: 
+CS230-2 Final Project: NYC Uber Pickup Analysis
+Name: Connor Chiasson
+Dataset: uber_nyc_pickups_april2014_sample.csv
 
+Description:
+This Streamlit application analyzes Uber pickup data from
+New York City in April 2014. The primary purpose of this app 
+is to help Uber drivers identify busy times and locations for pickups,
+indicating ideal times and areas for them to work
+
+This application answers three questions:
+
+1. Which hours of the day have the most Uber pickups
+   on selected days of the week?
+   - Displays a bar chart of hourly pickup counts
+
+2. Where are Uber pickups occurring during a selected
+   hour range for a selected base?
+   - Displays an interactive heat map
+
+3. How many Uber pickups occur within a selected
+   radius of a NYC landmark during a selected hour range?
+   - Displays a pickup count and an interactive map
+     showing the landmark, radius, and pickup locations
+
+Run with: streamlit run app13.py
+LLMs Used: Microsoft Copilot and Claude
 """
+
+#[DEPLOY] IDENTIFY & EXPLAIN
+# Link: https://cs230-uber-project-dchukaw8mbttmwalcnsyo5.streamlit.app/
+#
+# I deployed my NYC Uber Pickup Analysis app
+# using GitHub and Streamlit Community Cloud.
+# I created a requirements.txt file containing
+# the Python packages needed to run my application.
+# I also included my Uber CSV dataset in the Data
+# folder so the application can access it online.
+# Then, I tested the deployed application and confirmed
+# that all three questions and models worked correctly.
+
 from pathlib import Path
 import streamlit as st
 import pandas as pd
@@ -37,6 +73,9 @@ def load_data():
 
     return df
 
+# ----------------------------------------------------------------
+
+# INITIAL INPUTS USED IN MODELS
 
 df = load_data()
 #[REUSE_FUNC] REVISE / REWRITE
@@ -100,6 +139,10 @@ filtered_df = df[
     (df["Hour"] >= hour_range[0]) &
     (df["Hour"] <= hour_range[1])
 ]
+
+# ----------------------------------------------------------------
+
+# BAR CHART CREATION
 
 # Display chart
 st.header("Pickups by Hour")
@@ -221,7 +264,10 @@ st.metric("Busiest Hour", format_hour(busiest_hour))
 
 st.write("Number of Pickups:", most_pickups)
 
+# ----------------------------------------------------------------
+
 # HEAT MAP CREATION
+
 st.header("Pickup Heat Map")
 
 # Base selector
@@ -257,6 +303,10 @@ else:
 st_folium(pickup_map, width=700, height=500)
 
 st.header("Pickups Near a Landmark")
+
+# -----------------------------------------------------------------
+
+# LANDMARK MAP CREATION
 
 #[DICT_DRIVEN] AUGMENT
 # I added descriptions to the original landmark dictionary
