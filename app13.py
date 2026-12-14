@@ -1,4 +1,6 @@
 """
+URL: https://cs230-uber-project-dchukaw8mbttmwalcnsyo5.streamlit.app/
+Run with: streamlit run app13.py
 CS230-2 Final Project: NYC Uber Pickup Analysis
 Name: Connor Chiasson
 Dataset: uber_nyc_pickups_april2014_sample.csv
@@ -7,7 +9,7 @@ Description:
 This Streamlit application analyzes Uber pickup data from
 New York City in April 2014. The primary purpose of this app 
 is to help Uber drivers identify busy times and locations for pickups,
-indicating ideal times and areas for them to work
+indicating ideal times and areas for them to work.
 
 This application answers three questions:
 
@@ -24,7 +26,6 @@ This application answers three questions:
    - Displays a pickup count and an interactive map
      showing the landmark, radius, and pickup locations
 
-Run with: streamlit run app13.py
 LLMs Used: Microsoft Copilot and Claude
 """
 
@@ -357,15 +358,8 @@ selected_landmark = st.selectbox("Choose a Landmark", list(landmarks.keys()))
 # Get information for selected landmark
 landmark_info = landmarks[selected_landmark]
 
-# Get coordinates
-landmark_lat = landmark_info["lat"]
-landmark_lon = landmark_info["lon"]
-
 # Display description
 st.info(landmark_info["description"])
-
-# Display selected hours
-st.write("Selected Time Range:", format_hour(hour_range[0]), "to", format_hour(hour_range[1]))
 
 # Allow users to enter a radius
 radius_input = st.text_input("Enter Radius (0-5 Miles)", value="1")
@@ -396,6 +390,10 @@ except ValueError:
 
 #[REUSE_FUNC] - Filter pickups using the same reusable function
 filtered_df = filter_by_hour(df, hour_range[0], hour_range[1]).copy()
+
+# Get coordinates
+landmark_lat = landmark_info["lat"]
+landmark_lon = landmark_info["lon"]
 
 # Distance function
 def distance_miles(lat1, lon1, lat2, lon2):
