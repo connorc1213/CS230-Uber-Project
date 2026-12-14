@@ -28,7 +28,7 @@ Run with: streamlit run app13.py
 LLMs Used: Microsoft Copilot and Claude
 """
 
-#[DEPLOY] IDENTIFY & EXPLAIN
+#[DEPLOY] DEPLOYMENT
 # Link: https://cs230-uber-project-dchukaw8mbttmwalcnsyo5.streamlit.app/
 #
 # I deployed my NYC Uber Pickup Analysis app
